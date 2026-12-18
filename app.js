@@ -21,6 +21,7 @@
   const LOCAL_USERS_KEY = 'niagix_dk_local_users_v1';
   const LOCAL_SESSION_KEY = 'niagix_dk_local_session_v1';
   const LOCAL_DATA_PREFIX = 'niagix_dk_data_v1_';
+  const VIEW_MODE_KEY = 'niagix_dk_view_mode_v1';
 
   // =========================================================================
   // 2. HELPERS
@@ -105,6 +106,7 @@
   // =========================================================================
   function initApp() {
     setDefaultDates();
+    bindViewModeEvents();
     bindAuthEvents();
     bindNavEvents();
     bindIncomeEvents();
@@ -199,17 +201,34 @@
     $('tabLoginBtn').addEventListener('click', () => switchAuthTab('login'));
     $('tabRegisterBtn').addEventListener('click', () => switchAuthTab('register'));
 
+    const wirePwdToggle = (btnId, inputId) => {
+      const btn = $(btnId);
+      const input = $(inputId);
+      btn.addEventListener('click', () => {
+        const isPwd = input.type === 'password';
+        input.type = isPwd ? 'text' : 'password';
+        btn.textContent = isPwd ? '🙈' : '👁️';
+      });
+    };
+    wirePwdToggle('toggleLoginPwd', 'loginPassword');
+    wirePwdToggle('toggleRegPwd', 'regPassword');
+
     $('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       setAuthMessage('');
       const email = $('loginEmail').value.trim().toLowerCase();
       const password = $('loginPassword').value;
+      const remember = $('rememberMe').checked;
       const btn = $('loginSubmitBtn');
       btn.disabled = true;
-      btn.textContent = 'Sedang log masuk...';
+      btn.innerHTML = '<span>Sedang log masuk...</span>';
 
       try {
         if (state.isFirebaseReady) {
+          const persistence = remember
+            ? firebase.auth.Auth.Persistence.LOCAL
+            : firebase.auth.Auth.Persistence.SESSION;
+          await state.auth.setPersistence(persistence);
           await state.auth.signInWithEmailAndPassword(email, password);
         } else {
           localLogin(email, password);
@@ -218,7 +237,7 @@
         setAuthMessage(translateAuthError(err), 'error');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Log Masuk';
+        btn.innerHTML = '<span aria-hidden="true">↪</span><span>Log Masuk</span>';
       }
     });
 
@@ -289,6 +308,7 @@
     $('tabRegisterBtn').classList.toggle('active', !isLogin);
     $('loginForm').classList.toggle('hidden', !isLogin);
     $('registerForm').classList.toggle('hidden', isLogin);
+    $('authCardHeading').textContent = isLogin ? 'Login to Your Account' : 'Create Your Account';
   }
 
   function translateAuthError(err) {
@@ -471,8 +491,29 @@
   }
 
   // =========================================================================
-  // 6. NAVIGATION
+  // 6. VIEW MODE (AUTO / DESKTOP / MOBILE) & NAVIGATION
   // =========================================================================
+  function bindViewModeEvents() {
+    const savedMode = localStorage.getItem(VIEW_MODE_KEY) || 'auto';
+    applyViewMode(savedMode);
+
+    $('modeAutoBtn').addEventListener('click', () => applyViewMode('auto'));
+    $('modeDesktopBtn').addEventListener('click', () => applyViewMode('desktop'));
+    $('modeMobileBtn').addEventListener('click', () => applyViewMode('mobile'));
+  }
+
+  function applyViewMode(mode) {
+    const validMode = ['auto', 'desktop', 'mobile'].includes(mode) ? mode : 'auto';
+    document.body.classList.remove('force-desktop', 'force-mobile');
+    if (validMode === 'desktop') document.body.classList.add('force-desktop');
+    if (validMode === 'mobile') document.body.classList.add('force-mobile');
+
+    $('modeAutoBtn').classList.toggle('active', validMode === 'auto');
+    $('modeDesktopBtn').classList.toggle('active', validMode === 'desktop');
+    $('modeMobileBtn').classList.toggle('active', validMode === 'mobile');
+    localStorage.setItem(VIEW_MODE_KEY, validMode);
+  }
+
   function bindNavEvents() {
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchView(btn.dataset.view));

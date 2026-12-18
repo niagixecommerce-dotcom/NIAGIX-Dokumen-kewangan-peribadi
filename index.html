@@ -13,77 +13,156 @@
   <!-- Toast Notification -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <!-- AUTH SCREEN -->
+  <!-- AUTH SCREEN (Master Azrul Store | Niagix Design) -->
   <div id="authScreen" class="auth-screen">
-    <div class="auth-card">
-      <div class="brand-banner">
-        <div class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="48" height="48" rx="14" fill="url(#niagixGrad)" />
-            <path d="M13 33V15H17.5L26.5 27.5V15H31V33H26.5L17.5 20.5V33H13Z" fill="#F8FAFC" />
-            <path d="M33 21L37 17M37 17H33.5M37 17V20.5" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Top-Left Decorative Blue & Gold Wave -->
+    <svg class="auth-wave-top" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 L480,0 C340,65 180,105 0,150 Z" fill="#0b4db8" />
+      <path d="M0,0 L390,0 C260,55 130,90 0,125 Z" fill="#072c6b" />
+      <path d="M0,132 C155,88 290,48 430,0 L465,0 C315,58 170,102 0,148 Z" fill="#f59e0b" />
+    </svg>
+
+    <!-- Top-Right Subtle Financial Watermark -->
+    <svg class="auth-watermark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <rect x="22" y="10" width="66" height="84" rx="8" stroke="#1d6fe8" stroke-width="5" />
+      <path d="M66 10 L88 32" stroke="#1d6fe8" stroke-width="5" />
+      <text x="55" y="64" text-anchor="middle" fill="#1d6fe8" font-size="36" font-weight="800">$</text>
+      <rect x="64" y="56" width="44" height="54" rx="6" fill="#eff6ff" stroke="#1d6fe8" stroke-width="4.5" />
+      <rect x="72" y="64" width="28" height="11" rx="2" fill="#1d6fe8" />
+      <circle cx="76" cy="84" r="3" fill="#1d6fe8" />
+      <circle cx="86" cy="84" r="3" fill="#1d6fe8" />
+      <circle cx="96" cy="84" r="3" fill="#1d6fe8" />
+      <circle cx="76" cy="95" r="3" fill="#1d6fe8" />
+      <circle cx="86" cy="95" r="3" fill="#1d6fe8" />
+      <circle cx="96" cy="95" r="3" fill="#1d6fe8" />
+    </svg>
+
+    <div class="auth-container">
+      <!-- Hero Branding -->
+      <div class="auth-hero">
+        <div class="store-emblem" aria-hidden="true">
+          <svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="niagixGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#1E1B4B" />
-                <stop offset="1" stop-color="#4F46E5" />
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="260" y2="110" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde68a" />
+                <stop offset="45%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+              <linearGradient id="navyGrad" x1="0" y1="0" x2="120" y2="90" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1d6fe8" />
+                <stop offset="100%" stop-color="#072c6b" />
               </linearGradient>
             </defs>
+            <!-- Shopping Bag + M + Cart -->
+            <path d="M92 24 C92 12, 118 12, 118 24" stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round" />
+            <rect x="78" y="24" width="54" height="44" rx="8" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="2.5" />
+            <path d="M88 58 V34 H97 L105 47 L113 34 H122 V58 H115 V44 L105 58 L95 44 V58 Z" fill="url(#goldGrad)" />
+            <!-- Swoosh -->
+            <path d="M58 50 C58 64, 108 68, 152 40 C122 60, 74 58, 66 44 Z" fill="#38bdf8" stroke="#072c6b" stroke-width="1.5" />
+            <!-- Gold Cart -->
+            <path d="M148 30 H198 L190 54 H156 L148 30 Z" fill="url(#goldGrad)" opacity="0.92" />
+            <path d="M140 24 H147 L156 54 H192" stroke="#b45309" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="163" cy="61" r="4" fill="#b45309" />
+            <circle cx="185" cy="61" r="4" fill="#b45309" />
+            <!-- Master Azrul Store Banner -->
+            <text x="130" y="82" text-anchor="middle" fill="#072c6b" stroke="#ffffff" stroke-width="4" paint-order="stroke" font-size="23" font-weight="900" font-style="italic" letter-spacing="0.5">MASTER AZRUL</text>
+            <rect x="64" y="88" width="132" height="19" rx="4" fill="url(#goldGrad)" stroke="#072c6b" stroke-width="1.5" />
+            <text x="130" y="102" text-anchor="middle" fill="#072c6b" font-size="13" font-weight="900" letter-spacing="4">STORE</text>
           </svg>
         </div>
-        <div class="brand-text">
-          <h1>NIAGIX</h1>
-          <p class="brand-subtitle">Dokumen Kewangan • Smart Finance</p>
+
+        <h1 class="niagix-wordmark">Niagi<span class="gold-x">x</span></h1>
+        <p class="hero-doc-title">Personal Financial Document</p>
+        <div class="hero-tagline-row">
+          <span class="gold-line"></span>
+          <span class="hero-tagline">Manage Your Finance, Be in Control</span>
+          <span class="gold-line"></span>
         </div>
       </div>
 
-      <div class="auth-tabs" role="tablist">
-        <button type="button" id="tabLoginBtn" class="auth-tab active" data-tab="login" role="tab" aria-selected="true">Log Masuk</button>
-        <button type="button" id="tabRegisterBtn" class="auth-tab" data-tab="register" role="tab" aria-selected="false">Daftar Akaun</button>
+      <!-- Login / Register Card -->
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <span class="header-lock-icon" aria-hidden="true">🔒</span>
+          <span id="authCardHeading">Login to Your Account</span>
+        </div>
+
+        <div class="auth-card-body">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" id="tabLoginBtn" class="auth-tab active" data-tab="login" role="tab" aria-selected="true">Log Masuk</button>
+            <button type="button" id="tabRegisterBtn" class="auth-tab" data-tab="register" role="tab" aria-selected="false">Daftar Akaun</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm" class="auth-form">
+            <div class="input-icon-wrap">
+              <span class="input-prefix-icon" aria-hidden="true">👤</span>
+              <input type="email" id="loginEmail" placeholder="Emel / Email" required autocomplete="email" aria-label="Emel" />
+            </div>
+            <div class="input-icon-wrap">
+              <span class="input-prefix-icon" aria-hidden="true">🔒</span>
+              <input type="password" id="loginPassword" placeholder="Kata Laluan / Password" minlength="6" required autocomplete="current-password" aria-label="Kata Laluan" />
+              <button type="button" id="toggleLoginPwd" class="pwd-eye-btn" aria-label="Lihat kata laluan">👁️</button>
+            </div>
+            <div class="auth-actions-row split">
+              <label class="remember-label">
+                <input type="checkbox" id="rememberMe" checked />
+                <span>Remember Me</span>
+              </label>
+              <button type="button" id="forgotPasswordBtn" class="link-btn">Forgot Password?</button>
+            </div>
+            <button type="submit" id="loginSubmitBtn" class="btn btn-niagix-login btn-block">
+              <span aria-hidden="true">↪</span>
+              <span>Log Masuk</span>
+            </button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="auth-form hidden">
+            <div class="input-icon-wrap">
+              <span class="input-prefix-icon" aria-hidden="true">🪪</span>
+              <input type="text" id="regName" placeholder="Nama Penuh / Pemilik" required autocomplete="name" aria-label="Nama Penuh" />
+            </div>
+            <div class="input-icon-wrap">
+              <span class="input-prefix-icon" aria-hidden="true">👤</span>
+              <input type="email" id="regEmail" placeholder="Emel / Email" required autocomplete="email" aria-label="Emel" />
+            </div>
+            <div class="input-icon-wrap">
+              <span class="input-prefix-icon" aria-hidden="true">🔒</span>
+              <input type="password" id="regPassword" placeholder="Kata Laluan (Min 6 aksara)" minlength="6" required autocomplete="new-password" aria-label="Kata Laluan" />
+              <button type="button" id="toggleRegPwd" class="pwd-eye-btn" aria-label="Lihat kata laluan">👁️</button>
+            </div>
+            <button type="submit" id="registerSubmitBtn" class="btn btn-niagix-login btn-block">
+              <span aria-hidden="true">✨</span>
+              <span>Daftar &amp; Masuk</span>
+            </button>
+          </form>
+
+          <div id="authMessage" class="auth-message hidden"></div>
+
+          <div class="auth-footer">
+            <div id="cloudStatusPill" class="sync-pill">
+              <span class="sync-dot"></span>
+              <span id="cloudStatusText">Menyemak sambungan awan...</span>
+            </div>
+            <p class="auth-note">
+              Rekod pendapatan tetap &amp; part time, belanja harian, serta hutang &amp; bayaran disimpan secara peribadi dalam akaun anda untuk akses dari mana-mana peranti.
+            </p>
+          </div>
+        </div>
       </div>
+    </div>
 
-      <!-- Login Form -->
-      <form id="loginForm" class="auth-form">
-        <div class="form-group">
-          <label for="loginEmail">Emel</label>
-          <input type="email" id="loginEmail" placeholder="Cth: azrul@niaga.my" required autocomplete="email" />
-        </div>
-        <div class="form-group">
-          <label for="loginPassword">Kata Laluan</label>
-          <input type="password" id="loginPassword" placeholder="Minimum 6 aksara" minlength="6" required autocomplete="current-password" />
-        </div>
-        <div class="auth-actions-row">
-          <button type="button" id="forgotPasswordBtn" class="link-btn">Lupa kata laluan?</button>
-        </div>
-        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">Log Masuk</button>
-      </form>
-
-      <!-- Register Form -->
-      <form id="registerForm" class="auth-form hidden">
-        <div class="form-group">
-          <label for="regName">Nama Penuh / Pemilik</label>
-          <input type="text" id="regName" placeholder="Cth: Mohd Azrulnizam" required autocomplete="name" />
-        </div>
-        <div class="form-group">
-          <label for="regEmail">Emel</label>
-          <input type="email" id="regEmail" placeholder="Cth: azrul@niaga.my" required autocomplete="email" />
-        </div>
-        <div class="form-group">
-          <label for="regPassword">Kata Laluan</label>
-          <input type="password" id="regPassword" placeholder="Minimum 6 aksara" minlength="6" required autocomplete="new-password" />
-        </div>
-        <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block">Daftar &amp; Masuk</button>
-      </form>
-
-      <div id="authMessage" class="auth-message hidden"></div>
-
-      <div class="auth-footer">
-        <div id="cloudStatusPill" class="sync-pill">
-          <span class="sync-dot"></span>
-          <span id="cloudStatusText">Menyemak sambungan awan...</span>
-        </div>
-        <p class="auth-note">
-          Rekod pendapatan tetap &amp; part time, belanja harian, serta hutang &amp; bayaran disimpan secara peribadi dalam akaun anda untuk akses dari mana-mana peranti.
-        </p>
+    <!-- Bottom Navy & Gold Wave Footer -->
+    <div class="auth-wave-footer">
+      <svg class="auth-wave-bottom" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,75 C180,100 380,65 600,8 L600,120 L0,120 Z" fill="#f59e0b" />
+        <path d="M0,85 C200,108 400,72 600,22 L600,120 L0,120 Z" fill="#0b4db8" />
+        <path d="M0,96 C220,112 420,82 600,40 L600,120 L0,120 Z" fill="#072c6b" />
+      </svg>
+      <div class="auth-footer-bar">
+        <strong>Master Azrul Store &nbsp;|&nbsp; Niagix Financial System</strong>
+        <span>Smart Management &bull; Better Planning &bull; Brighter Future</span>
       </div>
     </div>
   </div>
@@ -114,6 +193,11 @@
         </div>
 
         <div class="header-user">
+          <div class="view-mode-switch" role="group" aria-label="Pilihan Paparan">
+            <button type="button" id="modeAutoBtn" class="mode-btn active" title="Ikut Saiz Skrin">Auto</button>
+            <button type="button" id="modeDesktopBtn" class="mode-btn" title="Paparan Desktop">🖥️ Desktop</button>
+            <button type="button" id="modeMobileBtn" class="mode-btn" title="Paparan Mobile">📱 Mobile</button>
+          </div>
           <div class="user-info">
             <span class="user-name" id="userDisplayName">Pengguna</span>
             <span class="user-email" id="userDisplayEmail">user@niagix.my</span>
