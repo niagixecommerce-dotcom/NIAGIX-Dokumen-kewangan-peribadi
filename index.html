@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIAGIX: Dokumen Kewangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- AUTH SCREEN -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-banner">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="14" fill="url(#niagixGrad)" />
+            <path d="M13 33V15H17.5L26.5 27.5V15H31V33H26.5L17.5 20.5V33H13Z" fill="#F8FAFC" />
+            <path d="M33 21L37 17M37 17H33.5M37 17V20.5" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="niagixGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1E1B4B" />
+                <stop offset="1" stop-color="#4F46E5" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>NIAGIX</h1>
+          <p class="brand-subtitle">Dokumen Kewangan • Smart Finance</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tabLoginBtn" class="auth-tab active" data-tab="login" role="tab" aria-selected="true">Log Masuk</button>
+        <button type="button" id="tabRegisterBtn" class="auth-tab" data-tab="register" role="tab" aria-selected="false">Daftar Akaun</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Emel</label>
+          <input type="email" id="loginEmail" placeholder="Cth: azrul@niaga.my" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Kata Laluan</label>
+          <input type="password" id="loginPassword" placeholder="Minimum 6 aksara" minlength="6" required autocomplete="current-password" />
+        </div>
+        <div class="auth-actions-row">
+          <button type="button" id="forgotPasswordBtn" class="link-btn">Lupa kata laluan?</button>
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">Log Masuk</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form hidden">
+        <div class="form-group">
+          <label for="regName">Nama Penuh / Pemilik</label>
+          <input type="text" id="regName" placeholder="Cth: Mohd Azrulnizam" required autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Emel</label>
+          <input type="email" id="regEmail" placeholder="Cth: azrul@niaga.my" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Kata Laluan</label>
+          <input type="password" id="regPassword" placeholder="Minimum 6 aksara" minlength="6" required autocomplete="new-password" />
+        </div>
+        <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block">Daftar &amp; Masuk</button>
+      </form>
+
+      <div id="authMessage" class="auth-message hidden"></div>
+
+      <div class="auth-footer">
+        <div id="cloudStatusPill" class="sync-pill">
+          <span class="sync-dot"></span>
+          <span id="cloudStatusText">Menyemak sambungan awan...</span>
+        </div>
+        <p class="auth-note">
+          Rekod pendapatan tetap &amp; part time, belanja harian, serta hutang &amp; bayaran disimpan secara peribadi dalam akaun anda untuk akses dari mana-mana peranti.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- Top Header -->
+    <header class="app-header no-print">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="brand-emblem small" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="48" height="48" rx="14" fill="url(#niagixGradHeader)" />
+              <path d="M13 33V15H17.5L26.5 27.5V15H31V33H26.5L17.5 20.5V33H13Z" fill="#F8FAFC" />
+              <path d="M33 21L37 17M37 17H33.5M37 17V20.5" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <defs>
+                <linearGradient id="niagixGradHeader" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1E1B4B" />
+                  <stop offset="1" stop-color="#4F46E5" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <span class="header-title">NIAGIX: Dokumen Kewangan</span>
+            <span class="header-sub" id="headerSyncStatus">☁️ Cloud Sync Aktif</span>
+          </div>
+        </div>
+
+        <div class="header-user">
+          <div class="user-info">
+            <span class="user-name" id="userDisplayName">Pengguna</span>
+            <span class="user-email" id="userDisplayEmail">user@niagix.my</span>
+          </div>
+          <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Log Keluar</button>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <button type="button" class="nav-btn active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Ringkasan</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="income">
+          <span class="nav-icon">💼</span>
+          <span>Pendapatan</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="expenses">
+          <span class="nav-icon">🧾</span>
+          <span>Belanja Harian</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="debts">
+          <span class="nav-icon">🏦</span>
+          <span>Hutang &amp; Bayaran</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="reports">
+          <span class="nav-icon">📄</span>
+          <span>Laporan Rasmi</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="view-dashboard" class="view-section">
+        <div class="section-header">
+          <div>
+            <h2>Ringkasan Kewangan</h2>
+            <p class="section-desc">Gambaran keseluruhan aliran tunai, pendapatan, perbelanjaan dan baki hutang anda.</p>
+          </div>
+          <div class="filter-inline">
+            <label for="dashMonthFilter" class="sr-only">Tempoh</label>
+            <input type="month" id="dashMonthFilter" />
+            <button type="button" id="dashAllTimeBtn" class="btn btn-outline btn-sm">Semua Masa</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-income">
+            <div class="kpi-label">Jumlah Pendapatan</div>
+            <div class="kpi-value" id="kpiTotalIncome">RM 0.00</div>
+            <div class="kpi-meta" id="kpiIncomeSplit">Tetap: RM 0.00 • Part Time: RM 0.00</div>
+          </div>
+          <div class="kpi-card kpi-expense">
+            <div class="kpi-label">Jumlah Belanja Harian</div>
+            <div class="kpi-value" id="kpiTotalExpense">RM 0.00</div>
+            <div class="kpi-meta" id="kpiExpenseMeta">0 transaksi direkodkan</div>
+          </div>
+          <div class="kpi-card kpi-cashflow">
+            <div class="kpi-label">Aliran Tunai Bersih</div>
+            <div class="kpi-value" id="kpiNetCashflow">RM 0.00</div>
+            <div class="kpi-meta" id="kpiCashflowMeta">Pendapatan - Belanja - Bayaran Hutang</div>
+          </div>
+          <div class="kpi-card kpi-debt">
+            <div class="kpi-label">Baki Hutang Semasa</div>
+            <div class="kpi-value" id="kpiRemainingDebt">RM 0.00</div>
+            <div class="kpi-meta" id="kpiDebtPaidMeta">Telah dibayar: RM 0.00 (0%)</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Breakdown Pendapatan & Belanja -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Pecahan Pendapatan &amp; Perbelanjaan</h3>
+            </div>
+            <div id="dashBreakdownContainer" class="breakdown-list">
+              <p class="empty-state">Tiada data untuk tempoh dipilih.</p>
+            </div>
+          </div>
+
+          <!-- Status Hutang -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Status Hutang Aktif</h3>
+              <button type="button" class="link-btn" data-jump="debts">Urus Hutang →</button>
+            </div>
+            <div id="dashDebtsContainer" class="debt-mini-list">
+              <p class="empty-state">Tiada rekod hutang.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transaksi Terkini -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Aktiviti Terkini</h3>
+            <div class="quick-actions">
+              <button type="button" class="btn btn-sm btn-primary" data-jump="income">+ Pendapatan</button>
+              <button type="button" class="btn btn-sm btn-outline" data-jump="expenses">+ Belanja</button>
+              <button type="button" class="btn btn-sm btn-outline" data-jump="debts">+ Hutang</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tarikh</th>
+                  <th>Jenis</th>
+                  <th>Perkara / Sumber</th>
+                  <th>Kategori</th>
+                  <th class="text-right">Amaun (RM)</th>
+                </tr>
+              </thead>
+              <tbody id="dashRecentTableBody">
+                <tr><td colspan="5" class="empty-state">Tiada transaksi terkini.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PENDAPATAN (TETAP & PART TIME) -->
+      <section id="view-income" class="view-section hidden">
+        <div class="section-header">
+          <div>
+            <h2>Rekod Pendapatan (Tetap &amp; Part Time)</h2>
+            <p class="section-desc">Jejak gaji tetap bulanan serta pendapatan sampingan / kerja sambilan anda.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid two-cols">
+          <div class="kpi-card kpi-income">
+            <div class="kpi-label">Pendapatan Tetap</div>
+            <div class="kpi-value" id="incTotalFixed">RM 0.00</div>
+            <div class="kpi-meta" id="incCountFixed">0 rekod</div>
+          </div>
+          <div class="kpi-card kpi-parttime">
+            <div class="kpi-label">Pendapatan Part Time</div>
+            <div class="kpi-value" id="incTotalPartTime">RM 0.00</div>
+            <div class="kpi-meta" id="incCountPartTime">0 rekod</div>
+          </div>
+        </div>
+
+        <div class="two-pane-layout">
+          <div class="card form-card">
+            <div class="card-header">
+              <h3 id="incomeFormTitle">Tambah Pendapatan</h3>
+              <button type="button" id="incomeCancelEditBtn" class="btn btn-sm btn-outline hidden">Batal Edit</button>
+            </div>
+            <form id="incomeForm" class="stack-form">
+              <input type="hidden" id="incomeEditId" />
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="incomeDate">Tarikh</label>
+                  <input type="date" id="incomeDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="incomeType">Jenis Pendapatan</label>
+                  <select id="incomeType" required>
+                    <option value="Tetap">Pendapatan Tetap</option>
+                    <option value="Part Time">Pendapatan Part Time</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="incomeSource">Sumber / Tajuk</label>
+                <input type="text" id="incomeSource" placeholder="Cth: Gaji Bulanan / Projek Freelance" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="incomeCategory">Kategori</label>
+                  <select id="incomeCategory" required>
+                    <option value="Gaji Hakiki">Gaji Hakiki</option>
+                    <option value="Elaun & Bonus">Elaun &amp; Bonus</option>
+                    <option value="Kerja Sambilan (Part Time)">Kerja Sambilan (Part Time)</option>
+                    <option value="Freelance / Servis">Freelance / Servis</option>
+                    <option value="Jualan / Komisen">Jualan / Komisen</option>
+                    <option value="Sewa / Dividen">Sewa / Dividen</option>
+                    <option value="Lain-lain">Lain-lain</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="incomeAmount">Amaun (RM)</label>
+                  <input type="number" id="incomeAmount" step="0.01" min="0.01" placeholder="0.00" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="incomeMethod">Kaedah Terima</label>
+                <select id="incomeMethod">
+                  <option value="Akaun Bank">Akaun Bank</option>
+                  <option value="Tunai">Tunai</option>
+                  <option value="E-Wallet">E-Wallet</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="incomeNotes">Catatan (Pilihan)</label>
+                <textarea id="incomeNotes" rows="2" placeholder="Maklumat tambahan..."></textarea>
+              </div>
+              <button type="submit" id="incomeSubmitBtn" class="btn btn-primary btn-block">Simpan Pendapatan</button>
+            </form>
+          </div>
+
+          <div class="card list-card">
+            <div class="card-header">
+              <h3>Senarai Pendapatan</h3>
+              <div class="filter-bar">
+                <select id="incomeFilterType">
+                  <option value="ALL">Semua Jenis</option>
+                  <option value="Tetap">Tetap Sahaja</option>
+                  <option value="Part Time">Part Time Sahaja</option>
+                </select>
+                <input type="month" id="incomeFilterMonth" />
+                <input type="search" id="incomeSearch" placeholder="Cari sumber..." />
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tarikh</th>
+                    <th>Jenis</th>
+                    <th>Sumber &amp; Kategori</th>
+                    <th class="text-right">Amaun (RM)</th>
+                    <th class="text-center">Tindakan</th>
+                  </tr>
+                </thead>
+                <tbody id="incomeTableBody">
+                  <tr><td colspan="5" class="empty-state">Tiada rekod pendapatan.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: BELANJA HARIAN -->
+      <section id="view-expenses" class="view-section hidden">
+        <div class="section-header">
+          <div>
+            <h2>Rekod Belanja Harian</h2>
+            <p class="section-desc">Catat perbelanjaan harian anda mengikut kategori untuk kawalan bajet yang lebih baik.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid two-cols">
+          <div class="kpi-card kpi-expense">
+            <div class="kpi-label">Belanja Bulan Dipilih / Semasa</div>
+            <div class="kpi-value" id="expTotalFiltered">RM 0.00</div>
+            <div class="kpi-meta" id="expCountFiltered">0 transaksi</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Purata Belanja / Hari (Bulan Ini)</div>
+            <div class="kpi-value" id="expDailyAvg">RM 0.00</div>
+            <div class="kpi-meta" id="expTopCategory">Kategori tertinggi: -</div>
+          </div>
+        </div>
+
+        <div class="two-pane-layout">
+          <div class="card form-card">
+            <div class="card-header">
+              <h3 id="expenseFormTitle">Tambah Belanja Harian</h3>
+              <button type="button" id="expenseCancelEditBtn" class="btn btn-sm btn-outline hidden">Batal Edit</button>
+            </div>
+            <form id="expenseForm" class="stack-form">
+              <input type="hidden" id="expenseEditId" />
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="expenseDate">Tarikh</label>
+                  <input type="date" id="expenseDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="expenseAmount">Amaun (RM)</label>
+                  <input type="number" id="expenseAmount" step="0.01" min="0.01" placeholder="0.00" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="expenseItem">Perkara / Deskripsi</label>
+                <input type="text" id="expenseItem" placeholder="Cth: Makan tengah hari / Isi minyak" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="expenseCategory">Kategori</label>
+                  <select id="expenseCategory" required>
+                    <option value="Makanan & Minuman">Makanan &amp; Minuman</option>
+                    <option value="Pengangkutan & Minyak">Pengangkutan &amp; Minyak</option>
+                    <option value="Bil & Utiliti">Bil &amp; Utiliti</option>
+                    <option value="Keperluan Rumah">Keperluan Rumah</option>
+                    <option value="Kesihatan">Kesihatan</option>
+                    <option value="Pendidikan">Pendidikan</option>
+                    <option value="Hiburan & Gaya Hidup">Hiburan &amp; Gaya Hidup</option>
+                    <option value="Lain-lain">Lain-lain</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="expenseMethod">Kaedah Bayar</label>
+                  <select id="expenseMethod">
+                    <option value="Tunai">Tunai</option>
+                    <option value="QR / E-Wallet">QR / E-Wallet</option>
+                    <option value="Kad Debit / Kredit">Kad Debit / Kredit</option>
+                    <option value="Perbankan Dalam Talian">Perbankan Dalam Talian</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="expenseNotes">Catatan (Pilihan)</label>
+                <textarea id="expenseNotes" rows="2" placeholder="Maklumat tambahan..."></textarea>
+              </div>
+              <button type="submit" id="expenseSubmitBtn" class="btn btn-primary btn-block">Simpan Belanja</button>
+            </form>
+          </div>
+
+          <div class="card list-card">
+            <div class="card-header">
+              <h3>Senarai Belanja Harian</h3>
+              <div class="filter-bar">
+                <select id="expenseFilterCategory">
+                  <option value="ALL">Semua Kategori</option>
+                  <option value="Makanan & Minuman">Makanan &amp; Minuman</option>
+                  <option value="Pengangkutan & Minyak">Pengangkutan &amp; Minyak</option>
+                  <option value="Bil & Utiliti">Bil &amp; Utiliti</option>
+                  <option value="Keperluan Rumah">Keperluan Rumah</option>
+                  <option value="Kesihatan">Kesihatan</option>
+                  <option value="Pendidikan">Pendidikan</option>
+                  <option value="Hiburan & Gaya Hidup">Hiburan &amp; Gaya Hidup</option>
+                  <option value="Lain-lain">Lain-lain</option>
+                </select>
+                <input type="month" id="expenseFilterMonth" />
+                <input type="search" id="expenseSearch" placeholder="Cari perkara..." />
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tarikh</th>
+                    <th>Perkara &amp; Kaedah</th>
+                    <th>Kategori</th>
+                    <th class="text-right">Amaun (RM)</th>
+                    <th class="text-center">Tindakan</th>
+                  </tr>
+                </thead>
+                <tbody id="expenseTableBody">
+                  <tr><td colspan="5" class="empty-state">Tiada rekod perbelanjaan.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: HUTANG & BAYARAN -->
+      <section id="view-debts" class="view-section hidden">
+        <div class="section-header">
+          <div>
+            <h2>Pengurusan Hutang &amp; Bayaran</h2>
+            <p class="section-desc">Pantau jumlah asal hutang, jumlah yang telah dibayar, serta baki hutang semasa secara automatik.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid three-cols">
+          <div class="kpi-card">
+            <div class="kpi-label">Jumlah Keseluruhan Hutang</div>
+            <div class="kpi-value" id="debtTotalOriginal">RM 0.00</div>
+            <div class="kpi-meta" id="debtCountTotal">0 rekod hutang</div>
+          </div>
+          <div class="kpi-card kpi-income">
+            <div class="kpi-label">Jumlah Hutang Telah Dibayar</div>
+            <div class="kpi-value" id="debtTotalPaid">RM 0.00</div>
+            <div class="kpi-meta" id="debtPaidPercent">0% selesai</div>
+          </div>
+          <div class="kpi-card kpi-debt">
+            <div class="kpi-label">Baki Hutang Belum Dibayar</div>
+            <div class="kpi-value" id="debtTotalRemaining">RM 0.00</div>
+            <div class="kpi-meta" id="debtActiveCount">0 hutang aktif</div>
+          </div>
+        </div>
+
+        <div class="two-pane-layout">
+          <div class="card form-card">
+            <div class="card-header">
+              <h3 id="debtFormTitle">Daftar Hutang Baharu</h3>
+              <button type="button" id="debtCancelEditBtn" class="btn btn-sm btn-outline hidden">Batal Edit</button>
+            </div>
+            <form id="debtForm" class="stack-form">
+              <input type="hidden" id="debtEditId" />
+              <div class="form-group">
+                <label for="debtName">Nama Hutang / Pemberi Pinjam</label>
+                <input type="text" id="debtName" placeholder="Cth: PTPTN / Pinjaman Kereta / En. Ahmad" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="debtCategory">Jenis Hutang</label>
+                  <select id="debtCategory" required>
+                    <option value="Pinjaman Bank">Pinjaman Bank</option>
+                    <option value="Pendidikan (PTPTN/MARA)">Pendidikan (PTPTN/MARA)</option>
+                    <option value="Kenderaan">Kenderaan</option>
+                    <option value="Perumahan">Perumahan</option>
+                    <option value="Kad Kredit / BNPL">Kad Kredit / BNPL</option>
+                    <option value="Peribadi / Rakan">Peribadi / Rakan</option>
+                    <option value="Lain-lain">Lain-lain</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="debtOriginalAmount">Jumlah Asal (RM)</label>
+                  <input type="number" id="debtOriginalAmount" step="0.01" min="0.01" placeholder="0.00" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="debtStartDate">Tarikh Mula</label>
+                  <input type="date" id="debtStartDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="debtDueDate">Sasaran Selesai (Pilihan)</label>
+                  <input type="date" id="debtDueDate" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="debtNotes">Catatan (Pilihan)</label>
+                <textarea id="debtNotes" rows="2" placeholder="Cth: Bayaran bulanan RM250 setiap 1hb..."></textarea>
+              </div>
+              <button type="submit" id="debtSubmitBtn" class="btn btn-primary btn-block">Simpan Rekod Hutang</button>
+            </form>
+          </div>
+
+          <div class="card list-card">
+            <div class="card-header">
+              <h3>Senarai Hutang &amp; Baki</h3>
+              <div class="filter-bar">
+                <select id="debtFilterStatus">
+                  <option value="ALL">Semua Status</option>
+                  <option value="AKTIF">Aktif (Ada Baki)</option>
+                  <option value="SELESAI">Selesai (Lunas)</option>
+                </select>
+              </div>
+            </div>
+            <div id="debtCardsList" class="debt-cards-list">
+              <p class="empty-state">Tiada rekod hutang. Sila tambah rekod hutang di sebelah.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: LAPORAN PROFESIONAL -->
+      <section id="view-reports" class="view-section hidden">
+        <div class="section-header no-print">
+          <div>
+            <h2>Laporan Kewangan Profesional</h2>
+            <p class="section-desc">Jana penyata rasmi bagi setiap attribut kewangan dalam format A4 sedia cetak / PDF.</p>
+          </div>
+          <div class="report-actions">
+            <button type="button" id="exportCsvBtn" class="btn btn-outline">⬇ Muat Turun CSV</button>
+            <button type="button" id="printReportBtn" class="btn btn-primary">🖨️ Cetak / Simpan PDF (A4)</button>
+          </div>
+        </div>
+
+        <div class="card report-controls no-print">
+          <div class="report-controls-grid">
+            <div class="form-group">
+              <label for="reportType">Jenis Laporan</label>
+              <select id="reportType">
+                <option value="COMPREHENSIVE">Laporan Komprehensif (Semua Attribut)</option>
+                <option value="INCOME">Laporan Pendapatan (Tetap &amp; Part Time)</option>
+                <option value="EXPENSES">Laporan Belanja Harian</option>
+                <option value="DEBTS">Penyata Hutang, Bayaran &amp; Baki</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reportPeriodMode">Tempoh Laporan</label>
+              <select id="reportPeriodMode">
+                <option value="MONTH">Bulanan</option>
+                <option value="YEAR">Tahunan</option>
+                <option value="CUSTOM">Julat Tarikh Tersuai</option>
+                <option value="ALL">Semua Rekod</option>
+              </select>
+            </div>
+            <div class="form-group" id="reportMonthGroup">
+              <label for="reportMonth">Pilih Bulan</label>
+              <input type="month" id="reportMonth" />
+            </div>
+            <div class="form-group hidden" id="reportYearGroup">
+              <label for="reportYear">Pilih Tahun</label>
+              <input type="number" id="reportYear" min="2000" max="2099" />
+            </div>
+            <div class="form-group hidden" id="reportCustomFromGroup">
+              <label for="reportFromDate">Dari Tarikh</label>
+              <input type="date" id="reportFromDate" />
+            </div>
+            <div class="form-group hidden" id="reportCustomToGroup">
+              <label for="reportToDate">Hingga Tarikh</label>
+              <input type="date" id="reportToDate" />
+            </div>
+          </div>
+        </div>
+
+        <!-- A4 Document Preview -->
+        <div class="a4-wrapper">
+          <article id="a4ReportSheet" class="a4-sheet">
+            <!-- Populated dynamically by app.js -->
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: BAYAR HUTANG & SEJARAH BAYARAN -->
+  <div id="debtPaymentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalDebtTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalDebtTitle">Rekod Bayaran Hutang</h3>
+          <p id="modalDebtSubtitle" class="modal-sub">Baki semasa: RM 0.00</p>
+        </div>
+        <button type="button" id="closeDebtModalBtn" class="icon-close" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="debtPaymentForm" class="stack-form">
+          <input type="hidden" id="payDebtId" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="payDate">Tarikh Bayaran</label>
+              <input type="date" id="payDate" required />
+            </div>
+            <div class="form-group">
+              <label for="payAmount">Amaun Bayar (RM)</label>
+              <input type="number" id="payAmount" step="0.01" min="0.01" placeholder="0.00" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="payMethod">Kaedah Bayar</label>
+              <select id="payMethod">
+                <option value="Perbankan Dalam Talian">Perbankan Dalam Talian</option>
+                <option value="Potongan Automatik">Potongan Automatik</option>
+                <option value="Tunai">Tunai</option>
+                <option value="QR / E-Wallet">QR / E-Wallet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="payNotes">Catatan</label>
+              <input type="text" id="payNotes" placeholder="Cth: Ansuran bulan ini" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Rekodkan Bayaran</button>
+        </form>
+
+        <div class="payment-history-block">
+          <h4>Sejarah Bayaran Hutang Ini</h4>
+          <div class="table-responsive">
+            <table class="data-table compact">
+              <thead>
+                <tr>
+                  <th>Tarikh</th>
+                  <th>Kaedah &amp; Catatan</th>
+                  <th class="text-right">Amaun (RM)</th>
+                  <th class="text-center">Padam</th>
+                </tr>
+              </thead>
+              <tbody id="debtPaymentHistoryBody">
+                <tr><td colspan="4" class="empty-state">Belum ada bayaran direkodkan.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDKs (CDN - sesuai untuk GitHub Pages) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
