@@ -514,9 +514,28 @@
     localStorage.setItem(VIEW_MODE_KEY, validMode);
   }
 
+  function openSidebar() {
+    $('sideTabBar').classList.add('open');
+    $('sidebarBackdrop').classList.remove('hidden');
+    $('sidebarToggleBtn').setAttribute('aria-expanded', 'true');
+  }
+
+  function closeSidebar() {
+    $('sideTabBar').classList.remove('open');
+    $('sidebarBackdrop').classList.add('hidden');
+    $('sidebarToggleBtn').setAttribute('aria-expanded', 'false');
+  }
+
   function bindNavEvents() {
+    $('sidebarToggleBtn').addEventListener('click', openSidebar);
+    $('sidebarCloseBtn').addEventListener('click', closeSidebar);
+    $('sidebarBackdrop').addEventListener('click', closeSidebar);
+
     document.querySelectorAll('.nav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => switchView(btn.dataset.view));
+      btn.addEventListener('click', () => {
+        switchView(btn.dataset.view);
+        closeSidebar();
+      });
     });
 
     document.querySelectorAll('[data-jump]').forEach((btn) => {

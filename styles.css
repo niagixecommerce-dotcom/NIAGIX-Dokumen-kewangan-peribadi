@@ -603,29 +603,96 @@ button, input, select, textarea {
   color: var(--text-muted);
 }
 
-.main-nav {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1.25rem 0.65rem;
-  display: flex;
-  gap: 0.5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
+.sidebar-toggle-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--navy);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-.main-nav::-webkit-scrollbar { display: none; }
+.sidebar-toggle-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.app-body {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.side-tab-bar {
+  width: 235px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 82px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.side-tab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.2rem 0.35rem 0.65rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.side-tab-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.side-close-btn {
+  display: none;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 80;
+}
+
+.main-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
 
 .nav-btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 0.95rem;
-  border-radius: 999px;
+  gap: 0.65rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.16s ease;
@@ -644,9 +711,9 @@ button, input, select, textarea {
 
 /* Main Content */
 .app-main {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 3rem;
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 2.5rem;
 }
 
 .section-header {
@@ -1256,12 +1323,36 @@ body.force-mobile .user-info {
   display: none;
 }
 
-body.force-mobile .main-nav {
-  padding: 0 0.85rem 0.55rem;
+body.force-mobile .sidebar-toggle-btn,
+body.force-mobile .side-close-btn {
+  display: inline-flex;
+}
+
+body.force-mobile .app-body {
+  display: block;
+  padding: 0.85rem;
+}
+
+body.force-mobile .side-tab-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 265px;
+  max-width: 82vw;
+  z-index: 90;
+  border-radius: 0 16px 16px 0;
+  transform: translateX(-105%);
+  transition: transform 0.22s ease;
+  overflow-y: auto;
+}
+
+body.force-mobile .side-tab-bar.open {
+  transform: translateX(0);
 }
 
 body.force-mobile .app-main {
-  padding: 1rem 0.85rem 2.5rem;
+  padding: 0 0 2.5rem;
 }
 
 body.force-mobile .form-row,
@@ -1327,6 +1418,30 @@ body.force-desktop {
 
 /* Responsive (Auto Mode) */
 @media (max-width: 1024px) {
+  body:not(.force-desktop) .sidebar-toggle-btn,
+  body:not(.force-desktop) .side-close-btn {
+    display: inline-flex;
+  }
+  body:not(.force-desktop) .app-body {
+    display: block;
+    padding: 0.85rem;
+  }
+  body:not(.force-desktop) .side-tab-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 265px;
+    max-width: 82vw;
+    z-index: 90;
+    border-radius: 0 16px 16px 0;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+    overflow-y: auto;
+  }
+  body:not(.force-desktop) .side-tab-bar.open {
+    transform: translateX(0);
+  }
   body:not(.force-desktop) .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   body:not(.force-desktop) .dashboard-grid { grid-template-columns: 1fr; }
   body:not(.force-desktop) .two-pane-layout { grid-template-columns: 1fr; }
@@ -1348,8 +1463,7 @@ body.force-desktop {
     flex-wrap: wrap;
     gap: 0.45rem;
   }
-  body:not(.force-desktop) .main-nav { padding: 0 0.85rem 0.55rem; }
-  body:not(.force-desktop) .app-main { padding: 1rem 0.85rem 2.5rem; }
+  body:not(.force-desktop) .app-main { padding: 0 0 2.5rem; }
   body:not(.force-desktop) .form-row { grid-template-columns: 1fr; }
   body:not(.force-desktop) .kpi-grid,
   body:not(.force-desktop) .kpi-grid.two-cols,

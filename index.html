@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Toast Notification -->
@@ -173,6 +173,9 @@
     <header class="app-header no-print">
       <div class="header-inner">
         <div class="header-brand">
+          <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn" aria-label="Buka Menu Sisi" aria-expanded="false">
+            <span>☰</span>
+          </button>
           <div class="brand-emblem small" aria-hidden="true">
             <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="48" height="48" rx="14" fill="url(#niagixGradHeader)" />
@@ -205,34 +208,44 @@
           <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Log Keluar</button>
         </div>
       </div>
-
-      <!-- Navigation Bar -->
-      <nav class="main-nav" aria-label="Navigasi Utama">
-        <button type="button" class="nav-btn active" data-view="dashboard">
-          <span class="nav-icon">📊</span>
-          <span>Ringkasan</span>
-        </button>
-        <button type="button" class="nav-btn" data-view="income">
-          <span class="nav-icon">💼</span>
-          <span>Pendapatan</span>
-        </button>
-        <button type="button" class="nav-btn" data-view="expenses">
-          <span class="nav-icon">🧾</span>
-          <span>Belanja Harian</span>
-        </button>
-        <button type="button" class="nav-btn" data-view="debts">
-          <span class="nav-icon">🏦</span>
-          <span>Hutang &amp; Bayaran</span>
-        </button>
-        <button type="button" class="nav-btn" data-view="reports">
-          <span class="nav-icon">📄</span>
-          <span>Laporan Rasmi</span>
-        </button>
-      </nav>
     </header>
 
-    <!-- Main Content -->
-    <main class="app-main">
+    <!-- Mobile Side Tab Bar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden no-print" aria-hidden="true"></div>
+
+    <!-- Workspace Layout: Side Tab Bar + Main Content -->
+    <div class="app-body">
+      <aside id="sideTabBar" class="side-tab-bar no-print" aria-label="Menu Sisi Utama">
+        <div class="side-tab-header">
+          <span class="side-tab-title">Menu Utama</span>
+          <button type="button" id="sidebarCloseBtn" class="icon-close side-close-btn" aria-label="Tutup Menu">&times;</button>
+        </div>
+        <nav class="main-nav" aria-label="Navigasi Utama">
+          <button type="button" class="nav-btn active" data-view="dashboard">
+            <span class="nav-icon">📊</span>
+            <span>Ringkasan</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="income">
+            <span class="nav-icon">💼</span>
+            <span>Pendapatan</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="expenses">
+            <span class="nav-icon">🧾</span>
+            <span>Belanja Harian</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="debts">
+            <span class="nav-icon">🏦</span>
+            <span>Hutang &amp; Bayaran</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="reports">
+            <span class="nav-icon">📄</span>
+            <span>Laporan Rasmi</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="app-main">
       <!-- VIEW 1: DASHBOARD -->
       <section id="view-dashboard" class="view-section">
         <div class="section-header">
@@ -704,6 +717,7 @@
         </div>
       </section>
     </main>
+    </div>
   </div>
 
   <!-- MODAL: BAYAR HUTANG & SEJARAH BAYARAN -->
@@ -773,7 +787,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <script src="firebase-config.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="firebase-config.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
